@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>Student Online Store</title>
+
+  <style type="text/css">
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #008080;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    h2 {
+      color: #008080;
+    }
+
+    ol {
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    .product {
+      background-color: white;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 5px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .product img {
+      width: 120px;
+      height: 120px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .product-details {
+      flex: 1;
+    }
+
+    button {
+      background-color: #008080;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    footer {
+      background-color: #008080;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+
+  <script type="text/javascript">
+    function loadProducts() {
+      var xmlData = document.getElementById("productsXML").innerHTML;
+      var parser = new DOMParser();
+      var xmlDoc = parser.parseFromString(xmlData, "text/xml");
+
+      var products = xmlDoc.getElementsByTagName("product");
+      var output = "";
+
+      for (var i = 0; i < products.length; i++) {
+        var name = products[i].getElementsByTagName("name")[0].childNodes[0].nodeValue;
+        var price = products[i].getElementsByTagName("price")[0].childNodes[0].nodeValue;
+        var image = products[i].getElementsByTagName("image")[0].childNodes[0].nodeValue;
+
+        output += "<li>";
+        output += "<div class='product'>";
+        output += "<img src='" + image + "' alt='Product Image' />";
+        output += "<div class='product-details'>";
+        output += "<h3>" + name + "</h3>";
+        output += "<p>Price: KES " + price + "</p>";
+        output += "<button onclick='buy(\"" + name + "\")'>Buy Now</button>";
+        output += "</div>";
+        output += "</div>";
+        output += "</li>";
+      }
+
+      document.getElementById("productList").innerHTML = output;
+    }
+
+    function buy(productName) {
+      alert(productName + " has been added to cart!");
+    }
+  </script>
+</head>
+
+<body onload="loadProducts();">
+
+<header>
+  <h1>Student Online Store</h1>
+  <p>Affordable Electronics for Students</p>
+</header>
+
+<section>
+  <h2>Available Products (Ordered List)</h2>
+
+  <ol id="productList">
+    <!-- Products loaded from XML -->
+  </ol>
+</section>
+
+<footer>
+  <p>&copy; 2026 Student Online Store</p>
+</footer>
+
+<!-- XML DATA -->
+<script id="productsXML" type="text/xml">
+  <products>
+    <product>
+      <name>Laptop</name>
+      <price>55000</price>
+      <image>https://via.placeholder.com/120?text=Laptop</image>
+    </product>
+
+    <product>
+      <name>Smartphone</name>
+      <price>25000</price>
+      <image>https://via.placeholder.com/120?text=Phone</image>
+    </product>
+
+    <product>
+      <name>Tablet</name>
+      <price>30000</price>
+      <image>https://via.placeholder.com/120?text=Tablet</image>
+    </product>
+
+    <product>
+      <name>Wireless Headphones</name>
+      <price>8000</price>
+      <image>https://via.placeholder.com/120?text=Headphones</image>
+    </product>
+
+    <product>
+      <name>Flash Disk 64GB</name>
+      <price>1500</price>
+      <image>https://via.placeholder.com/120?text=Flash+Disk</image>
+    </product>
+  </products>
+</script>
+
+</body>
+</html>
+
